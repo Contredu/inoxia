@@ -1,10 +1,23 @@
 'use client'
 
 import { useState } from "react";
-import { FaBagShopping, FaHeart, FaUser } from "react-icons/fa6";
+import { FaUser } from "react-icons/fa6";
 import { IoIosNotifications } from "react-icons/io";
 
 
+// Falta:
+// -Conectar con la base de datos
+// -La interactividad de la barra de busqueda
+// -La interactividad de las notificaciones:
+//  --Pedidos nuevos
+//  --Devoluciones
+//  --Aceptar Pagos
+//  --Nuevos usuarios
+//  --etc
+// -Interactividad con el usuario:
+//  --Cambio de foto de perfil
+//  --Log out
+//  --etc
 
 export const AdminHeader = () => {
     const [busqueda, setBusqueda] = useState("")
