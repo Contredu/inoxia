@@ -1,10 +1,11 @@
 import { FaCartPlus, FaBox, FaUsers, FaChartLine, FaArrowRight, FaCartArrowDown } from "react-icons/fa";
-
-import { TbDeviceDesktopAnalytics } from "react-icons/tb";
+import { SiVelocity } from "react-icons/si";
+import { TbDeviceDesktopAnalytics, TbReportAnalyticsFilled, TbUserFilled } from "react-icons/tb";
 
 
 // Falta:
-// -
+// -Hacer responsive de toda la vista 
+
 
 
 export default function AdminDashboardPage() {
@@ -16,7 +17,7 @@ export default function AdminDashboardPage() {
             </header>
 
             {/* Información Kpi's */}
-            <div className="flex justify-around items-center my-4">
+            <div className="flex flex-wrap justify-center md:justify-between items-center my-4">
                 <div className="border border-[#C9A84C]/70 rounded-lg flex justify-center items-center gap-4 m-4 p-4 shadow-lg hover:shadow-neutral-500">
                     <FaBox className="text-[#C9A84C]" />
                     <div className="flex-col">
@@ -47,6 +48,8 @@ export default function AdminDashboardPage() {
                 </div>
             </div>
 
+
+            {/* Cuadros resumen de Ventas y 10 pedidos recientes */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
 
                 <div className="border border-[#C9A84C]/70 rounded-lg p-2 h-78">
@@ -74,6 +77,22 @@ export default function AdminDashboardPage() {
                     <div className="text-center mt-2">
                         <h4>Aquí irá la lista de los últimos 5-10 pedidos recientes</h4>
                     </div>
+                </div>
+            </div>
+
+            {/* Usuarios activos, Productos mas vendidos, y acciones rápidas */}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2">
+                <div className="border border-[#C9A84C]/70 rounded-lg my-4 p-2 gap-2 font-semibold">
+                    <p className="flex items-center gap-2"><TbUserFilled className="text-[#C9A84C]" />Usuarios Activos</p>
+                    <p className="flex justify-center my-6 font-semibold text-2xl">2,599</p>
+                </div>
+                <div className="border border-[#C9A84C]/70 rounded-lg my-4 p-2 gap-2 font-semibold">
+                    <p className="flex items-center gap-2"><TbReportAnalyticsFilled className="text-[#C9A84C]"/>Productos más vendidos</p>
+                    <p>Vamos a dejar aquí los tres productos mas comprados. </p>
+                </div>
+                <div className="border border-[#C9A84C]/70 rounded-lg my-4 p-2 gap-2 font-semibold">
+                    <p className="flex items-center gap-2"><SiVelocity className="text-[#C9A84C]" />Acciones rápidas</p>
+                    <p>aquí van a ir cuatro botones con acceso directo a , Añadir producto, gestionar pedidos, ver usuarios y configurar Tienda, todos a su url correspondiente.</p>
                 </div>
             </div>
         </>
