@@ -1,4 +1,4 @@
-import { FaCartPlus, FaBox, FaUsers, FaChartLine, FaArrowRight, FaCartArrowDown } from "react-icons/fa";
+import { FaCartPlus, FaBox, FaUsers, FaChartLine, FaArrowRight, FaCartArrowDown, FaCog } from "react-icons/fa";
 import { SiVelocity } from "react-icons/si";
 import { TbDeviceDesktopAnalytics, TbReportAnalyticsFilled, TbUserFilled } from "react-icons/tb";
 
@@ -87,14 +87,27 @@ export default function AdminDashboardPage() {
                     <p className="flex justify-center my-6 font-semibold text-2xl">2,599</p>
                 </div>
                 <div className="border border-[#C9A84C]/70 rounded-lg my-4 p-2 gap-2 font-semibold">
-                    <p className="flex items-center gap-2"><TbReportAnalyticsFilled className="text-[#C9A84C]"/>Productos más vendidos</p>
+                    <p className="flex items-center gap-2"><TbReportAnalyticsFilled className="text-[#C9A84C]" />Productos más vendidos</p>
                     <p>Vamos a dejar aquí los tres productos mas comprados. </p>
                 </div>
                 <div className="border border-[#C9A84C]/70 rounded-lg my-4 p-2 gap-2 font-semibold">
                     <p className="flex items-center gap-2"><SiVelocity className="text-[#C9A84C]" />Acciones rápidas</p>
-                    <p>aquí van a ir cuatro botones con acceso directo a , Añadir producto, gestionar pedidos, ver usuarios y configurar Tienda, todos a su url correspondiente.</p>
+                    <section className="flex flex-wrap justify-center gap-2 font-normal text-[#C9A84C]">
+                        <div className="border border-[#C9A84C]/70 rounded-lg p-1 my-2 hover:bg-[#C9A84C] hover:font-semibold hover:text-black hover:scale-105 transition-all duration-500 cursor-pointer" >
+                            <button><a className="flex items-center gap-2" href="/admin/products" target="_blank"><FaBox />Añadir Producto</a></button>
+                        </div>
+                        <div className="border border-[#C9A84C]/70 rounded-lg p-1 my-2 hover:bg-[#C9A84C] hover:font-semibold hover:text-black hover:scale-105 transition-all duration-500 cursor-pointer" >
+                            <button><a className="flex items-center gap-2" href="/admin/users" target="_blank"><FaUsers />Ver Usuario</a></button>
+                        </div>
+                        <div className="border border-[#C9A84C]/70 rounded-lg p-1 my-2 hover:bg-[#C9A84C] hover:font-semibold hover:text-black hover:scale-105 transition-all duration-500 cursor-pointer" >
+                            <button><a className="flex items-center gap-2" href="/admin/products" target="_blank"><FaCartPlus />Gestionar Pedidos</a></button>
+                        </div>
+                        <div className="border border-[#C9A84C]/70 rounded-lg p-1 my-2 hover:bg-[#C9A84C] hover:font-semibold hover:text-black hover:scale-105 transition-all duration-500 cursor-pointer" >
+                            <button><a className="flex items-center gap-2" href="/admin/products" target="_blank"><FaCog />Configurar Tienda</a></button>
+                        </div>
+                    </section>
                 </div>
-            </div>
+            </div >
         </>
     );
 };
