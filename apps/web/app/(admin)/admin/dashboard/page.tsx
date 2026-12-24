@@ -18,7 +18,7 @@ export default function AdminDashboardPage() {
 
             {/* Información Kpi's */}
             <div className="flex flex-wrap justify-center md:justify-between items-center my-4">
-                <div className="border border-[#C9A84C]/70 rounded-lg flex justify-center items-center gap-4 m-4 p-4 shadow-lg hover:shadow-neutral-500">
+                <div className="border border-[#C9A84C]/70 rounded-lg flex justify-center items-center gap-4 m-4 p-4">
                     <FaBox className="text-[#C9A84C]" />
                     <div className="flex-col">
                         <p className="font-bold">Ventas Totales</p>
@@ -81,29 +81,59 @@ export default function AdminDashboardPage() {
             </div>
 
             {/* Usuarios activos, Productos mas vendidos, y acciones rápidas */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2">
-                <div className="border border-[#C9A84C]/70 rounded-lg my-4 p-2 gap-2 font-semibold">
+            <div className="flex gap-2">
+
+                {/* Usuarios activos */}
+                <div className="w-50 border border-[#C9A84C]/70 rounded-lg my-4 p-2 gap-2 font-semibold">
                     <p className="flex items-center gap-2"><TbUserFilled className="text-[#C9A84C]" />Usuarios Activos</p>
-                    <p className="flex justify-center my-6 font-semibold text-2xl">2,599</p>
+                    <p className="flex justify-center my-8 font-semibold text-2xl">2,599</p>
                 </div>
-                <div className="border border-[#C9A84C]/70 rounded-lg my-4 p-2 gap-2 font-semibold">
-                    <p className="flex items-center gap-2"><TbReportAnalyticsFilled className="text-[#C9A84C]" />Productos más vendidos</p>
-                    <p>Vamos a dejar aquí los tres productos mas comprados. </p>
+
+                {/* Productos mas vendidos */}
+                <div className="w-2/3 border border-[#C9A84C]/70 rounded-lg my-4 p-2 gap-4 font-semibold">
+                    <div className="flex items-center justify-between">
+                        <p className="flex items-center gap-2"><TbReportAnalyticsFilled className="text-[#C9A84C]" />Productos más vendidos</p>
+                        <button className="flex text-[#C9A84C] justify-center items-center gap-2 hover:text-amber-300">Ver todos <FaArrowRight /></button>
+                    </div>
+                    <div className="flex gap-2 my-4">
+                        <div className="flex gap-2 items-center">
+                            <img src="/o_1.webp" alt="nombre del producto" className="size-15 border border-[#C9A84C]/70 rounded-lg object-cover my-2" />
+                            <div>
+                                <p className="text-[#C9A84C]">Colgante Redondo</p>
+                                <p className="text-sm">10€</p>
+                                <p className="font-light text-sm text-gray-400" >987 Ventas</p></div>
+                        </div>
+                        <div className="flex gap-2 items-center">
+                            <img src="/o_1.webp" alt="nombre del producto" className="size-15 border border-[#C9A84C]/70 rounded-lg object-cover my-2" />
+                            <div>
+                                <p className="text-[#C9A84C]">Colgante Redondo</p>
+                                <p className="text-sm">10€</p>
+                                <p className="font-light text-sm text-gray-400" >987 Ventas</p></div>
+                        </div><div className="flex gap-2 items-center">
+                            <img src="/o_1.webp" alt="nombre del producto" className="size-15 border border-[#C9A84C]/70 rounded-lg object-cover my-2" />
+                            <div>
+                                <p className="text-[#C9A84C]">Colgante Redondo</p>
+                                <p className="text-sm">10€</p>
+                                <p className="font-light text-sm text-gray-400" >987 Ventas</p></div>
+                        </div>
+                    </div>
                 </div>
-                <div className="border border-[#C9A84C]/70 rounded-lg my-4 p-2 gap-2 font-semibold">
+
+                {/* Acciones rápidas */}
+                <div className="w-96 border border-[#C9A84C]/70 rounded-lg my-4 p-2 gap-2 font-semibold">
                     <p className="flex items-center gap-2"><SiVelocity className="text-[#C9A84C]" />Acciones rápidas</p>
-                    <section className="flex flex-wrap justify-center gap-2 font-normal text-[#C9A84C]">
-                        <div className="border border-[#C9A84C]/70 rounded-lg p-1 my-2 hover:bg-[#C9A84C] hover:font-semibold hover:text-black hover:scale-105 transition-all duration-500 cursor-pointer" >
+                    <section className="grid grid-cols-1 sm:grid-cols-2 justify-center gap-2 font-normal text-[#C9A84C]">
+                        <div className="border border-[#C9A84C]/70 rounded-lg p-1 my-2 hover:bg-[#C9A84C] hover:shadow-[#C9A84C] hover:font-semibold hover:text-black hover:scale-105 transition-all duration-500 cursor-pointer" >
                             <button><a className="flex items-center gap-2" href="/admin/products" target="_blank"><FaBox />Añadir Producto</a></button>
                         </div>
                         <div className="border border-[#C9A84C]/70 rounded-lg p-1 my-2 hover:bg-[#C9A84C] hover:font-semibold hover:text-black hover:scale-105 transition-all duration-500 cursor-pointer" >
                             <button><a className="flex items-center gap-2" href="/admin/users" target="_blank"><FaUsers />Ver Usuario</a></button>
                         </div>
                         <div className="border border-[#C9A84C]/70 rounded-lg p-1 my-2 hover:bg-[#C9A84C] hover:font-semibold hover:text-black hover:scale-105 transition-all duration-500 cursor-pointer" >
-                            <button><a className="flex items-center gap-2" href="/admin/products" target="_blank"><FaCartPlus />Gestionar Pedidos</a></button>
+                            <button><a className="flex items-center gap-2" href="/admin/orders" target="_blank"><FaCartPlus />Gestionar Pedidos</a></button>
                         </div>
                         <div className="border border-[#C9A84C]/70 rounded-lg p-1 my-2 hover:bg-[#C9A84C] hover:font-semibold hover:text-black hover:scale-105 transition-all duration-500 cursor-pointer" >
-                            <button><a className="flex items-center gap-2" href="/admin/products" target="_blank"><FaCog />Configurar Tienda</a></button>
+                            <button><a className="flex items-center gap-2" href="/admin/settings" target="_blank"><FaCog />Configurar Tienda</a></button>
                         </div>
                     </section>
                 </div>
